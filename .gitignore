@@ -1,0 +1,31 @@
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# Python 缓存文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE 和编辑器配置
+.vscode/
+.idea/
+
+# 日志文件
+logs/
+*.log
+
+# 数据库文件
+chroma_db/
+*.sqlite3
+*.db
+logs/
+# 操作系统生成的文件
+.DS_Store
+Thumbs.db
+
+# 敏感信息 (如果使用)
+.env
