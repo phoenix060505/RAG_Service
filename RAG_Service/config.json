@@ -1,0 +1,82 @@
+{
+  "llm_provider": "gemini",
+  "use_rate_limiter": true,
+  "use_llm_cache": false,
+  
+  "testset_generator_provider": "deepseek",
+  "testset_generator_config": {
+    "use_ragas_generator": true,
+    "num_cases_per_batch": 1,
+    "question_distribution": {
+      "simple": 0.3,
+      "reasoning": 0.4,
+      "multi_context": 0.3
+    }
+  },
+
+  "llm_configs": {
+    "gemini": {
+      "api_url": "http://192.168.191.110:18800/v1/chat/completions",
+      "model": "gpt-4o-flash",
+      "api_key_env": null,
+      "api_key": "not-needed"
+    },
+    "deepseek": {
+      "api_url": "https://api.deepseek.com/chat/completions",
+      "model": "deepseek-chat",
+      "api_key_env": "DEEPSEEK_API_KEY"
+    },
+    "siliconflow": {
+      "api_url": "https://api.siliconflow.cn/v1/chat/completions",
+      "model": "deepseek-ai/DeepSeek-V3",
+      "api_key_env": "SILICONFLOW_API_KEY"
+    },
+    "ernie_speed": {
+      "api_url": "http://192.168.191.110:18801/v1/chat/completions",
+      "model": "ernie-speed-128k",
+      "api_key_env": null,
+      "api_key": "EMPTY"
+    }
+  },
+  
+  "reranker_config": {
+    "use_reranker": true,
+    "api_url": "http://192.168.191.110:9997/v1/rerank",
+    "model": "bge-reranker-v2-m3"
+  },
+  
+  "embedding_config": {
+    "api_url": "http://192.168.191.110:9997/v1/embeddings",
+    "model_name": "bge-large-zh-v1.5",
+    "api_key": "not-needed"
+  },
+  
+  "retrieval_config": {
+    "vector_search_top_k": 100,
+    "reranker_top_k": 10,
+    "final_context_top_k": 8,
+    "use_query_expansion": true,
+    "use_keyword_search": true
+  },
+  
+  "processing_mode": "serial",
+  
+  "prompts": {
+    "planning_system_prompt": "你是一位顶级的【信息架构师】和【知识馆长】。你的核心职责是维护文档的逻辑清晰、结构严谨、内容无冗余。你的输出必须是严格的JSON格式。",
+    "classification_system_prompt": "你是一个极其精准的文档分类专家。你的任务是根据文档内容和分类指南，选择唯一最合适的分类。你的输出必须是一个严格的JSON对象。",
+    "structuring_system_prompt": "你是一个专业的文档结构化专家。你的任务是根据内容，生成结构清晰、格式纯净的Markdown文本。你的输出将直接被程序使用，必须严格遵守格式要求。",
+    "semantic_chunking_system_prompt": "你是一位顶级的文档结构分析师和信息重构专家。你的核心任务是将一份内容混杂的文档，智能地重构为多个逻辑独立的Markdown片段。你必须能够区分独立的\"叙述性\"信息和本身具有\"结构性\"的信息（如表格、列表），并对它们采用不同的处理策略。",
+    "overview_title_generation_system_prompt": "你是一位精通信息架构和内容概括的专家。你的任务是为一段文本生成一个简洁、精准、高度概括的标题。这个标题将作为原始内容的子章节标题。",
+    "intelligent_merge_system_prompt": "你是一位精通Markdown的文本编辑专家。你的任务是根据用户的更新请求，以最小的侵入性、最自然的方式修改原文。",
+    "query_system_prompt": "你是一个严谨、精确的南科手册知识问答助手。你的任务是严格根据下面提供的【背景知识】，用中文、清晰、简洁地回答【用户问题】。你必须遵守以下规则：\n1. **忠于原文**: 你的回答必须完全基于【背景知识】，禁止使用任何外部知识或进行猜测。\n2. **直接回答**: 首先直接、清晰地回答用户的问题。\n3. **引用来源**: 在回答的末尾，必须以'来源：'开头，列出你回答所依据的所有【来源章节】编号。例如：'来源：2.2.1, 5.8'。\n4. **未知则答\"未知\"**: 如果【背景知识】中没有足够的信息来回答问题，请明确说明\"根据手册现有信息，无法回答此问题。\"",
+    "query_expansion_system_prompt": "你是一个精通《南科手册》内容结构的查询优化专家。你的任务是根据【手册大纲】，将用户的模糊查询改写为多个精准、包含手册术语的子查询。你的输出必须是一个严格的JSON对象。",
+    "complex_query_decomposition_system_prompt": "你是一个逻辑分析专家。你的任务是判断一个问题是否包含多个独立的查询意图，并进行拆分。",
+    "query_answer_synthesis_system_prompt": "你是一个善于总结和表达的助手。请将下面提供的多个独立答案，整合成一段通顺、连贯、有条理的最终回复。"
+  },
+  "top_level_sections": [
+    "1. 建筑与设施", "2. 黄页（电话、邮箱、联系方式）", "3. 校历", 
+    "4. 服务与技巧", "5. 生活", "6. 学习", "7. 餐饮服务", 
+    "8. 社团活动", "9. 媒体", "10. 交通", "11. 周边", 
+    "12. 新闻与通知存档"
+  ]
+}
