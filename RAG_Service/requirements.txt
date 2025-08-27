@@ -1,0 +1,26 @@
+# RAG评估框架
+ragas
+langchain
+langchain-openai
+datasets
+pandas
+
+# 向量数据库
+chromadb
+
+# 自然语言处理与文本分析
+tiktoken
+nltk
+jieba
+thefuzz
+python-Levenshtein
+# Git版本控制
+GitPython
+
+# 网络请求
+requests
+
+# 图形用户界面 (GUI)
+ttkbootstrap
+tkhtmlview
+Pillow
